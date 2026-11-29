@@ -18,7 +18,25 @@ teams leaked ground-truth information. Our private rank is now 297. The new top 
 next, in line with the rise in out-of-fold PQ from submission 3 on, so the out-of-fold estimate pointed the right way
 even where the public leaderboard could not separate the steps. The leaderboard is 70% of the final ranking; the organisers' review of the report and code is the
 other 30%, with winners due on 2026-11-30. The tag `submitted` marks the repository as it stood at the close.
-No further work is planned. Submission history:
+No further work is planned.
+
+**Local storage freed (2026-11-29).** To recover about 18 GB, the ignored working folders were deleted after the close:
+`runs/unet_r34_1536_f0..f4` (fold checkpoints and out-of-fold probability and spread maps), `runs/stage2` (crops,
+targets, out-of-fold refiner predictions and full-precision refiner checkpoints) and `data/cache1536`, `data/raw`.
+Nothing needed to reproduce submission 8 was lost:
+- `weights/` in this repository holds every file the notebook needs (stage-1 model, tree scorer, ten float16 refiners);
+- the competition data downloads again from the competition page;
+- the private HF dataset `kabartay/filseg-2026` keeps `data/cache1536` and `data/cache2048`, the raw data, the stage-1
+  fold models (`best.pt`) with their view-spread maps, the all-data model, and (`weights_archive/`) the submission-7
+  refiners and the 1024 px model;
+- out-of-fold probability maps, stage-2 crops and refiner predictions regenerate with the commands in the README
+  ("Train from scratch"); the stage-2 fold refiners at full precision would need retraining (about 1 h per fold on
+  the M3 Max).
+Kept locally: `weights/`, `submissions/`, `refs/`, the small files in `runs/` (logs, scripts, the out-of-fold tree
+`runs/oof_tree12s_1536_v4.pkl`, the all-data model `runs/unet_r34_1536_f-1`) and the git bundles in
+`~/proj/kaggle/backups/` (history before the 2026-11-10 rewrite).
+
+Submission history:
 
 | Sub | Date | Pipeline | Local PQ | Public LB | Private LB |
 |---|---|---|---|---|---|
