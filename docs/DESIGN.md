@@ -34,7 +34,8 @@ Nothing needed to reproduce submission 8 was lost:
   the M3 Max).
 Kept locally: `weights/`, `submissions/`, `refs/`, the small files in `runs/` (logs, scripts, the out-of-fold tree
 `runs/oof_tree12s_1536_v4.pkl`, the all-data model `runs/unet_r34_1536_f-1`) and the git bundles in
-`~/proj/kaggle/backups/` (history before the 2026-11-10 rewrite).
+`~/proj/kaggle/backups/` (history before the 2026-11-10 rewrite). `.venv` was deleted too; `python -m venv .venv && .venv/bin/pip install -r
+requirements.txt` recreates it.
 
 Submission history:
 
